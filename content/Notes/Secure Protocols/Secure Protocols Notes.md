@@ -1,8 +1,5 @@
-# Secure Protocols: Class Notes
 
 These notes cover **identification protocols, the Schnorr scheme, key distribution, key agreement, and secret sharing**. Each protocol is presented step by step, with diagrams, worked examples, common attacks, and ways to address them.
-
-A colour **PDF version** of these notes is included in this repository: [`Secure_Protocols_Study_Notes.pdf`](/Notes/Secure-Protocols/Secure_Protocols_Study_Notes.pdf).
 
 ## Contents
 
