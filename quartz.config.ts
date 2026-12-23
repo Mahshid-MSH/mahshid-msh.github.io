@@ -29,29 +29,26 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: "#f8f9fa",         // Clean off-white
-          lightgray: "#e5e7eb",
-          gray: "#9ca3af",
-          darkgray: "#4b5563",
-          dark: "#1f2937",
-          secondary: "#0d9488",     // Muted teal for light mode readability
-          tertiary: "#0f766e",
-          highlight: "rgba(13, 148, 136, 0.15)",
+          light: "#f3f7f5",
+          lightgray: "#dce7e2",
+          gray: "#81928c",
+          darkgray: "#354940",
+          dark: "#14251e",
+          secondary: "#087c68",
+          tertiary: "#145c4d",
+          highlight: "rgba(8, 124, 104, 0.09)",
+          textHighlight: "rgba(8, 124, 104, 0.17)",
         },
         darkMode: {
-          light: "#0d1117",         // Deep slate
-          lightgray: "#21262d",
-          gray: "#484f58",
-          darkgray: "#8b949e",
-          dark: "#c9d1d9",
-          secondary: "#3fb950",     // Terminal green (keep this!)
-          tertiary: "#2ea043",
-          highlight: "rgba(63, 185, 80, 0.15)",
-        },
-      typography: {
-          header: "IBM Plex Mono",      // Monospace header
-          body: "IBM Plex Mono",        // All monospace = hacker vibes
-          code: "IBM Plex Mono",
+          light: "#0a1118",
+          lightgray: "#1d2a35",
+          gray: "#607382",
+          darkgray: "#c3d0d8",
+          dark: "#edf4f5",
+          secondary: "#70d6bd",
+          tertiary: "#b7e88b",
+          highlight: "rgba(112, 214, 189, 0.11)",
+          textHighlight: "rgba(183, 232, 139, 0.22)",
         },
       },
     },
