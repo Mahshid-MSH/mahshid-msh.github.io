@@ -8,9 +8,9 @@ body[theme="dark"] {
 
 .callout {
   border-left: 4px solid var(--secondary) !important;
-  background-color: rgba(88, 166, 255, 0.03) !important;
-  box-shadow: 0 0 15px rgba(88, 166, 255, 0.05);
-  border-radius: 6px;
+  background-color: var(--highlight) !important;
+  box-shadow: none;
+  border-radius: 8px;
 }
 
 // Style the code container to look like a terminal window
