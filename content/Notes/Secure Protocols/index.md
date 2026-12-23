@@ -2,7 +2,7 @@
 
 These notes cover **identification protocols, the Schnorr scheme, key distribution, key agreement, and secret sharing**. Each protocol is presented step by step, with diagrams, worked examples, common attacks, and ways to address them.
 
-A colour **PDF version** of these notes is included in this repository: [`Secure_Protocols_Study_Notes.pdf`](Secure_Protocols_Study_Notes.pdf).
+A colour **PDF version** of these notes is included in this repository: [`Secure_Protocols_Study_Notes.pdf`](/Notes/Secure-Protocols/Secure_Protocols_Study_Notes.pdf).
 
 ## Contents
 
@@ -159,7 +159,7 @@ Alice sends `ID(Alice), x` to Bob. Bob verifies x and accepts. Here x is whateve
 > Oscar listens to one earlier session and records `(ID(Alice), x)`. Later he sends exactly that message to Bob. Bob cannot tell it from a genuine one, so he accepts Oscar as Alice.
 
 
-<p align="center"><img src="images/replay.svg" alt="Replay attack: Oscar resends a recorded message, and Bob cannot tell it from a genuine one." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/replay.svg" alt="Replay attack: Oscar resends a recorded message, and Bob cannot tell it from a genuine one." width="720"></p>
 <p align="center"><sub><i>Replay attack: Oscar resends a recorded message, and Bob cannot tell it from a genuine one.</i></sub></p>
 
 > [!NOTE]
@@ -193,7 +193,7 @@ This has the same structure as the simple scheme in 1.3: the message P sends is 
 2. V checks whether v = H(x<sub>ℓ−i</sub>).
 3. If the check passes, V accepts and replaces v ← x<sub>ℓ−i</sub>.
 
-<p align="center"><img src="images/hashchain.svg" alt="Hash-chain identification." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/hashchain.svg" alt="Hash-chain identification." width="720"></p>
 <p align="center"><sub><i>Hash-chain identification.</i></sub></p>
 
 **Walk-through.** In run 1, P sends x<sub>ℓ−1</sub>. V computes H(x<sub>ℓ−1</sub>) = x<sub>ℓ</sub>, which equals the stored v, so he accepts and now stores x<sub>ℓ−1</sub>. In run 2, P sends x<sub>ℓ−2</sub>; H(x<sub>ℓ−2</sub>) = x<sub>ℓ−1</sub> = v, so V accepts and stores x<sub>ℓ−2</sub>. This continues until run ℓ, where P sends x₀ itself and the chain is used up.
@@ -212,7 +212,7 @@ Here Alice and Bob share a secret key K.
 2. Alice computes y = MAC<sub>K</sub>(r) and sends it back (the **response**).
 3. Bob computes MAC<sub>K</sub>(r) himself and checks that it equals y.
 
-<p align="center"><img src="images/cr.svg" alt="Challenge-and-response with a MAC: the challenge is new every time, so an old response is useless." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/cr.svg" alt="Challenge-and-response with a MAC: the challenge is new every time, so an old response is useless." width="720"></p>
 <p align="center"><sub><i>Challenge-and-response with a MAC: the challenge is new every time, so an old response is useless.</i></sub></p>
 
 Because r is new every time, an old response y belongs to an old r and does not help against a new challenge. Only someone who knows K can answer correctly.
@@ -230,7 +230,7 @@ The scheme in 1.6 still has a flaw, which shows up when the adversary runs two s
 > 4. Oscar copies y into Session 1. Bob checks it, finds it correct, and accepts.
 
 
-<p align="center"><img src="images/parattack.svg" alt="Parallel session attack: Oscar makes Bob compute the very tag Oscar needs." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/parattack.svg" alt="Parallel session attack: Oscar makes Bob compute the very tag Oscar needs." width="720"></p>
 <p align="center"><sub><i>Parallel session attack: Oscar makes Bob compute the very tag Oscar needs.</i></sub></p>
 
 > [!NOTE]
@@ -251,7 +251,7 @@ The scheme in 1.6 still has a flaw, which shows up when the adversary runs two s
 2. Alice sends y = MAC<sub>K</sub>(Alice ‖ r).
 3. Bob computes y′ = MAC<sub>K</sub>(Alice ‖ r) and checks y′ = y.
 
-<p align="center"><img src="images/securecr.svg" alt="Secure version: the name Alice is inside the MAC. If Bob is tricked into answering, he computes the MAC of his own name followed by r, which is a different tag." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/securecr.svg" alt="Secure version: the name Alice is inside the MAC. If Bob is tricked into answering, he computes the MAC of his own name followed by r, which is a different tag." width="720"></p>
 <p align="center"><sub><i>Secure version: the name Alice is inside the MAC. If Bob is tricked into answering, he computes the MAC of his own name followed by r, which is a different tag.</i></sub></p>
 
 Now the trick from 1.7 fails. If Bob is made to answer a challenge in Session 2, he plays the prover role and computes MAC<sub>K</sub>(Bob ‖ r), which is a different message from MAC<sub>K</sub>(Alice ‖ r). The tag he produces is useless in Session 1.
@@ -288,7 +288,7 @@ So the scheme is as secure as its two ingredients: make k large and use a good M
 
 Consider Oscar positioned between Alice and Bob. Bob’s challenge r passes through Oscar to Alice, and Alice’s response y = MAC<sub>K</sub>(Alice ‖ r) passes back through Oscar to Bob. If Oscar only relays the messages without changing them, Alice has still answered Bob’s challenge, so Bob can safely accept. The next section makes clear when this kind of interaction counts as a successful attack.
 
-<p align="center"><img src="images/mitmrelay.svg" alt="Intruder in the middle who only relays: Alice really answered Bob’s challenge, so nothing is wrong." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mitmrelay.svg" alt="Intruder in the middle who only relays: Alice really answered Bob’s challenge, so nothing is wrong." width="720"></p>
 <p align="center"><sub><i>Intruder in the middle who only relays: Alice really answered Bob’s challenge, so nothing is wrong.</i></sub></p>
 
 ### 1.12 Mutual identification
@@ -314,7 +314,7 @@ Consider Oscar positioned between Alice and Bob. Bob’s challenge r passes thro
 2. Alice → Bob: her own random challenge r₂ ←\$ {0,1}<sup>k</sup>, together with y₁ = MAC<sub>K</sub>(Alice ‖ r₁). Bob recomputes y₁, compares, and outputs Accept or Reject. (Bob has now identified Alice.)
 3. Bob → Alice: y₂ = MAC<sub>K</sub>(Bob ‖ r₂). Alice recomputes, compares, and outputs Accept or Reject. (Alice has now identified Bob.)
 
-<p align="center"><img src="images/mutualnaive.svg" alt="Mutual challenge-and-response (first version): Alice proves herself with y₁, Bob with y₂." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mutualnaive.svg" alt="Mutual challenge-and-response (first version): Alice proves herself with y₁, Bob with y₂." width="720"></p>
 <p align="center"><sub><i>Mutual challenge-and-response (first version): Alice proves herself with y₁, Bob with y₂.</i></sub></p>
 
 > [!CAUTION]
@@ -329,7 +329,7 @@ Consider Oscar positioned between Alice and Bob. Bob’s challenge r passes thro
 > 5. Oscar forwards `MAC_K(Bob ‖ r₂)` to Alice as the third flow of Session 1. Alice verifies it and accepts.
 
 
-<p align="center"><img src="images/mutualattack.svg" alt="Parallel session attack on the first version: Bob’s prover tag has the same form as the tag y₂ Alice is waiting for." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mutualattack.svg" alt="Parallel session attack on the first version: Bob’s prover tag has the same form as the tag y₂ Alice is waiting for." width="720"></p>
 <p align="center"><sub><i>Parallel session attack on the first version: Bob’s prover tag has the same form as the tag y₂ Alice is waiting for.</i></sub></p>
 
 > [!NOTE]
@@ -350,7 +350,7 @@ Consider Oscar positioned between Alice and Bob. Bob’s challenge r passes thro
 2. Alice → Bob: r₂ ←\$ {0,1}<sup>k</sup> and **y₁ = MAC<sub>K</sub>(Alice ‖ r₁ ‖ r₂)**. Bob checks it.
 3. Bob → Alice: **y₂ = MAC<sub>K</sub>(Bob ‖ r₂)**. Alice checks it.
 
-<p align="center"><img src="images/mutualsecure.svg" alt="Secure version: y₁ covers both challenges (three pieces), y₂ only one (two pieces), so the tags cannot be swapped." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mutualsecure.svg" alt="Secure version: y₁ covers both challenges (three pieces), y₂ only one (two pieces), so the tags cannot be swapped." width="720"></p>
 <p align="center"><sub><i>Secure version: y₁ covers both challenges (three pieces), y₂ only one (two pieces), so the tags cannot be swapped.</i></sub></p>
 
 A y₁-type tag is now computed on three pieces (name, r₁, r₂) and a y₂-type tag on two (name, r₂). So a tag from one role can never be reused as a tag in the other role, which is what the attack in 1.13 needed.
@@ -381,7 +381,7 @@ Now every participant has a **public/private key pair**. The new problem is how 
 4. The CA signs her identity string together with her public key: `s = sig_CA(ID(Alice) ‖ ver_Alice)`.
 5. The CA gives Alice the certificate `Cert(Alice) = ID(Alice) ‖ ver_Alice ‖ s`.
 
-<p align="center"><img src="images/certissue.svg" alt="Issuing and verifying a certificate." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/certissue.svg" alt="Issuing and verifying a certificate." width="720"></p>
 <p align="center"><sub><i>Issuing and verifying a certificate.</i></sub></p>
 
 > [!NOTE]
@@ -400,7 +400,7 @@ This is the mutual scheme of 1.14 with MAC tags replaced by signatures and certi
 4. Bob → Alice: `Cert(Bob)` and **y₂ = sig<sub>Bob</sub>(Alice ‖ r₂)**.
 5. Alice verifies `Cert(Bob)`, then checks `ver_Bob(Alice ‖ r₂, y₂) = true`. She outputs Accept or Reject.
 
-<p align="center"><img src="images/pkmutual.svg" alt="Public-key mutual identification." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/pkmutual.svg" alt="Public-key mutual identification." width="720"></p>
 <p align="center"><sub><i>Public-key mutual identification.</i></sub></p>
 
 The structure keeps the “three pieces versus two pieces” difference between y₁ and y₂. Each signed message includes the other party’s name, along with the challenges needed for that direction of the exchange. The signature itself identifies its owner through the corresponding public key.
@@ -444,7 +444,7 @@ Alice’s public key is carried in her certificate Cert(Alice), as in Part 1.
 3. **Alice → Bob (response).** Alice sends **y = k + a·r mod q**.
 4. **Bob checks:** is **γ ≡ α<sup>y</sup> · v<sup>r</sup> (mod p)**? Accept if yes, reject otherwise.
 
-<p align="center"><img src="images/schnorr.svg" alt="The Schnorr identification protocol." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/schnorr.svg" alt="The Schnorr identification protocol." width="720"></p>
 <p align="center"><sub><i>The Schnorr identification protocol.</i></sub></p>
 
 The response mixes the one-time number k with the secret a. Only someone who knows a can produce a y that passes the check for a challenge r he could not predict.
@@ -501,7 +501,7 @@ $$
 a = (y_1 - y_2)(r_1 - r_2)^{-1} \bmod q
 $$
 
-<p align="center"><img src="images/fork.svg" alt="If one commitment can be answered for two different challenges, the secret a falls out." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/fork.svg" alt="If one commitment can be answered for two different challenges, the secret a falls out." width="720"></p>
 <p align="center"><sub><i>If one commitment can be answered for two different challenges, the secret a falls out.</i></sub></p>
 
 > [!NOTE]
@@ -541,7 +541,7 @@ and 0 otherwise.
 - A succeeds with probability ε, so M contains exactly **ε · q · 2<sup>t</sup>** ones in total.
 - The average number of ones in a row is **ε · 2<sup>t</sup>**.
 
-<p align="center"><img src="images/matrixM.svg" alt="The matrix M: entry (k, r) is 1 when the impersonator A succeeds with commitment γ = α to the power k and challenge r." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/matrixM.svg" alt="The matrix M: entry (k, r) is 1 when the impersonator A succeeds with commitment γ = α to the power k and challenge r." width="720"></p>
 <p align="center"><sub><i>The matrix M: entry (k, r) is 1 when the impersonator A succeeds with commitment γ = α to the power k and challenge r.</i></sub></p>
 
 > [!NOTE]
@@ -568,7 +568,7 @@ A row is **heavy** if it has more than ε·2<sup>t−1</sup> ones, i.e. more tha
 2. Keep the commitment k₁ fixed. Choose random challenges r and run A(k₁, r) until it succeeds, or until 4u unsuccessful trials have occurred.
 3. If Step 2 ended with a success (k₁, r₂) where r₂ ≠ r₁, compute Alice’s private key (2.7c) and finish. Otherwise go back to Step 1.
 
-<p align="center"><img src="images/algoB.svg" alt="Algorithm B: it fishes for two successes with the same commitment." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/algoB.svg" alt="Algorithm B: it fishes for two successes with the same commitment." width="720"></p>
 <p align="center"><sub><i>Algorithm B: it fishes for two successes with the same commitment.</i></sub></p>
 
 Step 1 is blind fishing for one success. Step 2 stays at that commitment and fishes for a second success. If the row is heavy, a second one is likely to be there.
@@ -616,7 +616,7 @@ The argument has two parts:
 2. Choose y at random from {0, …, q−1}.
 3. Compute γ = α<sup>y</sup> v<sup>r</sup> (mod p).
 
-<p align="center"><img src="images/realsim.svg" alt="Real transcripts and simulated transcripts look identical, so a transcript leaks nothing about a." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/realsim.svg" alt="Real transcripts and simulated transcripts look identical, so a transcript leaks nothing about a." width="720"></p>
 <p align="center"><sub><i>Real transcripts and simulated transcripts look identical, so a transcript leaks nothing about a.</i></sub></p>
 
 > [!NOTE]
@@ -642,7 +642,7 @@ The argument has two parts:
 - **Session Key Distribution Scheme (SKDS):** an online TA hands out session keys to users on request, through an interactive protocol. Example: Kerberos.
 - **Key Agreement Scheme (KAS):** the users themselves run an interactive protocol to construct session keys.
 
-<p align="center"><img src="images/overview.svg" alt="The three scenarios for establishing keys." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/overview.svg" alt="The three scenarios for establishing keys." width="720"></p>
 <p align="center"><sub><i>The three scenarios for establishing keys.</i></sub></p>
 
 ### 3.2 Long-lived keys and session keys
@@ -708,7 +708,7 @@ The number **k** answers one question: **how many cheaters can the scheme surviv
 
 **Why is it exactly k + 1?** It is the same fact as “a straight line needs 2 points”. A line is a polynomial of degree 1. If you know one point of a line, infinitely many lines pass through it. If you know two points, exactly one line fits. In general, a polynomial of degree k is pinned down by k + 1 points, and k points leave it undetermined.
 
-<p align="center"><img src="images/kmeaning.svg" alt="Why the magic number is k + 1." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/kmeaning.svg" alt="Why the magic number is k + 1." width="720"></p>
 <p align="center"><sub><i>Why the magic number is k + 1.</i></sub></p>
 
 In Blom’s scheme, the TA’s secret polynomial f(x, y) has degree k in y. A cheater W with public value r<sub>W</sub> gives away the slice of f at the single y-position y = r<sub>W</sub>. So **k cheaters give k positions, one short of the k + 1 needed**, and a hidden degree of freedom remains. That hidden freedom is exactly what keeps every other pair’s key secret. **k + 1 cheaters give enough positions**, and f is revealed. Sections 3.10 to 3.13 explain this slowly.
@@ -722,7 +722,7 @@ In Blom’s scheme, the TA’s secret polynomial f(x, y) has degree k in y. A ch
 
 **The shared key.** The long-lived key of users U and V is **K<sub>U,V</sub> = K<sub>V,U</sub> = f(r<sub>U</sub>, r<sub>V</sub>)**. U computes it as g<sub>U</sub>(r<sub>V</sub>), and V computes it as g<sub>V</sub>(r<sub>U</sub>).
 
-<p align="center"><img src="images/blom.svg" alt="The Blom scheme (k = 1)." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/blom.svg" alt="The Blom scheme (k = 1)." width="720"></p>
 <p align="center"><sub><i>The Blom scheme (k = 1).</i></sub></p>
 
 > [!NOTE]
@@ -844,7 +844,7 @@ $$
 
 Check: A(1) = 2, A(2) = 3, A(3) = 6. It goes through all three points.
 
-<p align="center"><img src="images/lagrange.svg" alt="Lagrange interpolation for the points (1, 2), (2, 3), (3, 6): three on/off switches add up to the answer x² − 2x + 3." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/lagrange.svg" alt="Lagrange interpolation for the points (1, 2), (2, 3), (3, 6): three on/off switches add up to the answer x² − 2x + 3." width="720"></p>
 <p align="center"><sub><i>Lagrange interpolation for the points (1, 2), (2, 3), (3, 6): three on/off switches add up to the answer x² − 2x + 3.</i></sub></p>
 
 > [!WARNING]
@@ -911,7 +911,7 @@ $$
 > That is exactly the TA’s secret polynomial. The two cheaters rebuilt it from nothing but their own two slices, and can now compute every key in the network.
 
 
-<p align="center"><img src="images/slicesflow.svg" alt="Slices in, whole polynomial out." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/slicesflow.svg" alt="Slices in, whole polynomial out." width="720"></p>
 <p align="center"><sub><i>Slices in, whole polynomial out.</i></sub></p>
 
 ### 3.12 Why k + 1 colluders break Blom
@@ -952,7 +952,7 @@ Once they know f(x, y) they compute any key K<sub>U,V</sub> = f(r<sub>U</sub>, r
 
 If such an f∗ exists for every K∗, the colluders cannot tell the two worlds apart.
 
-<p align="center"><img src="images/twinworlds.svg" alt="The “twin worlds” argument behind “k colluders learn nothing”." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/twinworlds.svg" alt="The “twin worlds” argument behind “k colluders learn nothing”." width="720"></p>
 <p align="center"><sub><i>The “twin worlds” argument behind “k colluders learn nothing”.</i></sub></p>
 
 **How to build f∗.** Start from the real polynomial f and add a correction term:
@@ -1002,7 +1002,7 @@ This is a public-key-based way to distribute secret LL-keys.
 
 No interaction is needed; each user only needs the other’s certificate.
 
-<p align="center"><img src="images/dhkps.svg" alt="The Diffie–Hellman KPS: the key comes from certified public keys." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/dhkps.svg" alt="The Diffie–Hellman KPS: the key comes from certified public keys." width="720"></p>
 <p align="center"><sub><i>The Diffie–Hellman KPS: the key comes from certified public keys.</i></sub></p>
 
 **Security.** A coalition of bad users cannot help the adversary find the key of a disjoint pair. The adversary’s task of computing K<sub>U,V</sub> from b<sub>U</sub> and b<sub>V</sub> is an instance of the **Computational Diffie–Hellman (CDH)** problem:
@@ -1029,7 +1029,7 @@ K<sub>Alice</sub> and K<sub>Bob</sub> are the long-term keys that Alice and Bob 
 4. **Bob → Alice:** Bob decrypts t<sub>Bob</sub> with K<sub>Bob</sub> to get K. He picks a random r<sub>B</sub>, computes `y₂ = e_K(r_B)`, and sends it.
 5. **Alice → Bob:** Alice decrypts y₂ with K to get r<sub>B</sub>, computes `y₃ = e_K(r_B − 1)`, and sends it.
 
-<p align="center"><img src="images/ns.svg" alt="The Needham–Schroeder protocol." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/ns.svg" alt="The Needham–Schroeder protocol." width="720"></p>
 <p align="center"><sub><i>The Needham–Schroeder protocol.</i></sub></p>
 
 **What each piece does.** r<sub>A</sub> inside y₁ shows that the reply answers Alice’s own request. ID(Bob) tells Alice whom the key is for. ID(Alice) inside the ticket tells Bob whom the key is for. Steps 4 and 5 are **key confirmation** from Alice to Bob: only someone who knows K can turn y₂ into a valid y₃.
@@ -1052,7 +1052,7 @@ Suppose Oscar recorded an earlier Needham–Schroeder session between Alice and 
 > 4. Bob accepts, thinking he is talking to Alice with a good key, but Oscar knows the key.
 
 
-<p align="center"><img src="images/dsattack.svg" alt="The Denning–Sacco attack: nothing tells Bob the ticket is old." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/dsattack.svg" alt="The Denning–Sacco attack: nothing tells Bob the ticket is old." width="720"></p>
 <p align="center"><sub><i>The Denning–Sacco attack: nothing tells Bob the ticket is old.</i></sub></p>
 
 > [!NOTE]
@@ -1070,7 +1070,7 @@ Kerberos adds a **validity period (lifetime) L** for the key and removes the dou
 3. **Alice → Bob:** Alice decrypts y₁ to get K, reads the current time `time`, computes `y₂ = e_K(ID(Alice) ‖ time)`, and sends `t_Bob, y₂` to Bob.
 4. **Bob → Alice:** Bob decrypts t<sub>Bob</sub> to get K, decrypts y₂ to get `time`, computes `y₃ = e_K(time + 1)`, and sends it to Alice.
 
-<p align="center"><img src="images/kerberos.svg" alt="Simplified Kerberos V5." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/kerberos.svg" alt="Simplified Kerberos V5." width="720"></p>
 <p align="center"><sub><i>Simplified Kerberos V5.</i></sub></p>
 
 **Validity checks in Kerberos.**
@@ -1135,7 +1135,7 @@ It sends y₁ to Bob (possibly via Alice) and y₁′ to Alice. Here MAC<sub>Bob
 
 4. **Alice** decrypts y<sub>A</sub> with K<sub>Alice</sub> to get K, and **Bob** decrypts y<sub>B</sub> with K<sub>Bob</sub> to get K.
 
-<p align="center"><img src="images/br.svg" alt="The Bellare–Rogaway protocol: Bob joins in before the TA is asked for a key." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/br.svg" alt="The Bellare–Rogaway protocol: Bob joins in before the TA is asked for a key." width="720"></p>
 <p align="center"><sub><i>The Bellare–Rogaway protocol: Bob joins in before the TA is asked for a key.</i></sub></p>
 
 > [!NOTE]
@@ -1165,7 +1165,7 @@ Now the users agree on a key themselves, with no TA. The setting is `Z_p*` with 
 2. **V → U:** V picks a<sub>V</sub> at random and sends **b<sub>V</sub> = α<sup>a<sub>V</sub></sup> mod p**.
 3. **Both compute the key.** U computes K = (b<sub>V</sub>)<sup>a<sub>U</sub></sup> and V computes K = (b<sub>U</sub>)<sup>a<sub>V</sub></sup>. Both equal α<sup>a<sub>U</sub> a<sub>V</sub></sup> mod p.
 
-<p align="center"><img src="images/dh.svg" alt="Diffie–Hellman key agreement (no authentication)." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/dh.svg" alt="Diffie–Hellman key agreement (no authentication)." width="720"></p>
 <p align="center"><sub><i>Diffie–Hellman key agreement (no authentication).</i></sub></p>
 
 An eavesdropper sees α<sup>a<sub>U</sub></sup> and α<sup>a<sub>V</sub></sup> but cannot easily get α<sup>a<sub>U</sub> a<sub>V</sub></sup> (that is the CDH problem from 3.14). But nothing in this protocol authenticates who sent which message.
@@ -1181,7 +1181,7 @@ W intercepts the messages between U and V and substitutes his own.
 > 2. V sends α<sup>a<sub>V</sub></sup>. W intercepts it and sends U the value α<sup>a′<sub>V</sub></sup>, built from W’s own exponent a′<sub>V</sub>.
 
 
-<p align="center"><img src="images/dhmitm.svg" alt="Intruder-in-the-middle attack on Diffie–Hellman: U and V each end up sharing a key with W." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/dhmitm.svg" alt="Intruder-in-the-middle attack on Diffie–Hellman: U and V each end up sharing a key with W." width="720"></p>
 <p align="center"><sub><i>Intruder-in-the-middle attack on Diffie–Hellman: U and V each end up sharing a key with W.</i></sub></p>
 
 At the end:
@@ -1204,7 +1204,7 @@ W knows a′<sub>U</sub> and a′<sub>V</sub>, so he can compute both keys, decr
 3. **U verifies and answers.** U verifies Cert(V) using ver<sub>TA</sub> and the signature y<sub>V</sub> using ver<sub>V</sub>. If the signature is not valid she outputs “reject” and quits. Otherwise she outputs “accept”, computes K = (b<sub>V</sub>)<sup>a<sub>U</sub></sup> mod p, computes **y<sub>U</sub> = sig<sub>U</sub>(ID(V) ‖ α<sup>a<sub>U</sub></sup> ‖ α<sup>a<sub>V</sub></sup>)**, and sends `(Cert(U), y_U)`.
 4. **V verifies.** V verifies Cert(U) using ver<sub>TA</sub> and y<sub>U</sub> using ver<sub>U</sub>. If the signature is not valid he outputs “reject”, otherwise “accept”.
 
-<p align="center"><img src="images/sts.svg" alt="The Station-to-Station protocol: Diffie–Hellman plus signatures over both exchanged values." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/sts.svg" alt="The Station-to-Station protocol: Diffie–Hellman plus signatures over both exchanged values." width="720"></p>
 <p align="center"><sub><i>The Station-to-Station protocol: Diffie–Hellman plus signatures over both exchanged values.</i></sub></p>
 
 > [!NOTE]
@@ -1256,7 +1256,7 @@ V has the same four numbers a<sub>V</sub>, b<sub>V</sub>, r<sub>V</sub>, s<sub>V
 > **a and r are secret. b and s are public.** The letters **a, b** belong to the long-term pair, and the letters **r, s** to the one-time pair.
 
 
-<p align="center"><img src="images/mtiroles.svg" alt="Who has which numbers in MTI/A0: a and b are the long-term key pair, r and s the one-time pair." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mtiroles.svg" alt="Who has which numbers in MTI/A0: a and b are the long-term key pair, r and s the one-time pair." width="720"></p>
 <p align="center"><sub><i>Who has which numbers in MTI/A0: a and b are the long-term key pair, r and s the one-time pair.</i></sub></p>
 
 ### 4.8 MTI/A0 key agreement
@@ -1267,7 +1267,7 @@ V has the same four numbers a<sub>V</sub>, b<sub>V</sub>, r<sub>V</sub>, s<sub>V
     - U computes K = (b<sub>V</sub>)<sup>r<sub>U</sub></sup> · (s<sub>V</sub>)<sup>a<sub>U</sub></sup> mod p.
     - V computes K = (b<sub>U</sub>)<sup>r<sub>V</sub></sup> · (s<sub>U</sub>)<sup>a<sub>V</sub></sup> mod p.
 
-<p align="center"><img src="images/mti.svg" alt="The MTI/A0 key agreement." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mti.svg" alt="The MTI/A0 key agreement." width="720"></p>
 <p align="center"><sub><i>The MTI/A0 key agreement.</i></sub></p>
 
 > [!NOTE]
@@ -1307,7 +1307,7 @@ W sits between U and V and runs two sessions at once. W pretends to be V in sess
 > Neither U nor V is deceived about the messages, but they now run what are effectively the same exchange in two sessions. The key depends only on the pair of values (s<sub>U</sub>, s<sub>V</sub>) and the two parties’ long-lived keys, so **S1 and S2 end with the same key K**. W then asks for the key of session S2, which a known-session-key attacker is allowed to do. That key is also the key of S1, so W learns a key that U believes is shared only with V.
 
 
-<p align="center"><img src="images/mtipar.svg" alt="Parallel session attack on MTI/A0." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mtipar.svg" alt="Parallel session attack on MTI/A0." width="720"></p>
 <p align="center"><sub><i>Parallel session attack on MTI/A0.</i></sub></p>
 
 ### 4.10 The triangle attack on MTI/A0
@@ -1320,7 +1320,7 @@ Here W is himself a registered user with a certificate Cert(W) and private key a
 
 W presents his own certificate Cert(W), together with U’s value s<sub>U</sub>, to V in session 2. In session 3, he presents Cert(W) together with V’s value s<sub>V</sub> to U. V responds with a new s′<sub>V</sub>, and U responds with a new s′<sub>U</sub>.
 
-<p align="center"><img src="images/mtitri.svg" alt="The triangle attack on MTI/A0." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/mtitri.svg" alt="The triangle attack on MTI/A0." width="720"></p>
 <p align="center"><sub><i>The triangle attack on MTI/A0.</i></sub></p>
 
 Multiplying K₂ and K₃ gives α<sup>r<sub>U</sub> a<sub>V</sub> + r<sub>V</sub> a<sub>U</sub></sup> · α<sup>a<sub>W</sub>(r′<sub>V</sub> + r′<sub>U</sub>)</sup>, which is K₁ times (s′<sub>V</sub> s′<sub>U</sub>)<sup>a<sub>W</sub></sup>. Therefore
@@ -1372,7 +1372,7 @@ This is the special case t = n: **all** n users are needed. The secret is K ∈ 
 
 **Reconstruction.** With all n shares, K = s₁ + s₂ + … + s<sub>n</sub> (mod m).
 
-<p align="center"><img src="images/nnshare.svg" alt="An (n, n)-threshold scheme: all shares are needed." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/nnshare.svg" alt="An (n, n)-threshold scheme: all shares are needed." width="720"></p>
 <p align="center"><sub><i>An (n, n)-threshold scheme: all shares are needed.</i></sub></p>
 
 **A tiny example.** m = 10, n = 3, secret K = 7. The TA picks s₁ = 4 and s₂ = 9 at random, and computes s₃ = 7 − (4 + 9) = −6 ≡ 4 (mod 10). Check: 4 + 9 + 4 = 17 ≡ 7. ✔ If someone knows only s₁ = 4 and s₂ = 9, then K = 13 + s₃ ≡ 3 + s₃, and s₃ could be anything, so K could be anything.
@@ -1393,7 +1393,7 @@ Introduced by Shamir in 1979, this (t, n)-scheme is based on polynomial interpol
 > Take a curve (a polynomial). The **secret is the point where the curve crosses the vertical axis**, that is K = a(0). Give each user **one point** of the curve. A curve of degree t − 1 is pinned down by t points (see 3.10), so **t users can redraw the whole curve and read off K**. With only t − 1 points, many different curves fit, and they cross the axis at different places, so the users learn nothing. For t = 2 the curve is a line (2 points needed), for t = 3 it is a parabola (3 points needed).
 
 
-<p align="center"><img src="images/shamir.svg" alt="Shamir’s scheme, illustrated over the real numbers (the real scheme works mod p)." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/shamir.svg" alt="Shamir’s scheme, illustrated over the real numbers (the real scheme works mod p)." width="720"></p>
 <p align="center"><sub><i>Shamir’s scheme, illustrated over the real numbers (the real scheme works mod p).</i></sub></p>
 
 **Step 1: set up (done once).**
@@ -1456,7 +1456,7 @@ $$
 
 The group G = {U₁, U₃, U₅} meets with the shares s₁ = 8, s₃ = 10, s₅ = 11 and wants K. They do not know a(x); they only know the three points.
 
-<p align="center"><img src="images/shamirflow.svg" alt="Shamir’s scheme with t = 3 and n = 5: three of the five users recover the secret." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/shamirflow.svg" alt="Shamir’s scheme with t = 3 and n = 5: three of the five users recover the secret." width="720"></p>
 <p align="center"><sub><i>Shamir’s scheme with t = 3 and n = 5: three of the five users recover the secret.</i></sub></p>
 
 **Coefficients** (computed mod 17), using b<sub>j</sub> = Π x<sub>k</sub> / (x<sub>k</sub> − x<sub>j</sub>) over the other two members:
@@ -1558,7 +1558,7 @@ key 7    1  1  0  1  0  0  1
 - But **two outsiders can break it**: for instance U₃ (who holds k₁) and U₄ (who holds k₇) can pool their secrets and compute k<sub>U₁,U₂</sub>.
 - Every pair of users can form a group key that is secure against any single other user. This gives C(7, 2) = **21** distinct group keys.
 
-<p align="center"><img src="images/venn.svg" alt="Key distribution pattern, n = 7: the keys U₁ and U₂ share." width="720"></p>
+<p align="center"><img src="/Notes/Secure-Protocols/images/venn.svg" alt="Key distribution pattern, n = 7: the keys U₁ and U₂ share." width="720"></p>
 <p align="center"><sub><i>Key distribution pattern, n = 7: the keys U₁ and U₂ share.</i></sub></p>
 
 Compare with the trivial pattern for n = 7: there each user stores 6 keys, but here each user stores only 4. The price is that this pattern tolerates only a single outside user, not a coalition of two.
