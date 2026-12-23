@@ -1,38 +1,46 @@
 ---
-title: Welcome to digital-notes
+title: Digital Notes
+tags:
+  - cybersecurity
+  - infosec
+  - computer-science
+  - cryptography
+  - ctf
 ---
 
-> [!info] Overview
-> Welcome to my personal knowledge base. This website brings together my cybersecurity studies, university course notes, technical research, and practical experience. It serves as a central place to document what I learn, organize useful references, and keep track of my progress.
-
----
-
-### Knowledge Base Directory
-
-#### Course Notes
-
-Notes and explanations from university courses, covering theoretical concepts, cryptographic protocols, algorithms, and computer security.
-
-* [[Notes/Secure Protocols/|Secure Protocols/Secure Protocols Notes]]
-
-#### CTF Writeups
-Detailed walkthroughs, enumeration methodologies, and exploitation paths from various capture-the-flag challenges and practice boxes.
-
-* [[Independent CTFs]]
-
-
-#### Cheatsheets
-Quick-reference guides covering algorithms, technical concepts, and useful methods for coding and research.
-
-* [[AI & Machine Learning Algorithms]]
-
+> [!abstract] A personal technical notebook
+> A collection of notes, experiments, and references from my studies in computer science and cybersecurity. This is where I document what I learn, work through technical problems, and keep useful material for future reference.
 
 ---
 
-### About This Space
+## Explore
 
-I built this digital garden as a place to document my learning and keep my technical knowledge organized. Writing about concepts, working through challenges, and keeping track of useful methods helps me develop a deeper understanding of the subjects I study. It also provides a personal reference that I can return to when working on future projects and research.
+### 01. Course Notes
+
+Detailed notes from university courses, covering theoretical foundations, cryptographic protocols, algorithms, and computer security.
+
+- [[Notes/Secure Protocols/|Secure Protocols]] — Identification, Schnorr, key distribution, key agreement, and secret sharing.
+
+### 02. CTF Writeups
+
+Practical walkthroughs of security challenges, including enumeration, vulnerability analysis, exploitation, and lessons learned along the way.
+
+- [[Independent CTFs]] — Writeups from independent challenges and practice environments.
+
+### 03. Cheatsheets & References
+
+Short technical references for concepts, algorithms, and methods worth keeping close at hand.
+
+- [[AI & Machine Learning Algorithms]] — Notes and references on machine learning concepts and algorithms.
 
 ---
 
-*Tags:* #cybersecurity #infosec #ctf #notes #cheatsheets #computer-science
+## About
+
+This website is my personal technical notebook. I use it to organize material from my university courses, document practical cybersecurity exercises, and keep track of things I encounter while studying and researching.
+
+Some entries are detailed explanations, while others are quick references or practical walkthroughs. The goal is to build a collection of material that remains useful beyond a single course or project.
+
+---
+
+*Learning, documenting, and building — one note at a time.*
