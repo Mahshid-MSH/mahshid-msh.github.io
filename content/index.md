@@ -13,7 +13,7 @@ title: Welcome to digital-notes
 
 Notes and explanations from university courses, covering theoretical concepts, cryptographic protocols, algorithms, and computer security.
 
-* [[Notes/Secure Protocols/|Secure Protocols]]
+* [[Notes/Secure Protocols/|Secure Protocols/Secure Protocols Notes]]
 
 #### CTF Writeups
 Detailed walkthroughs, enumeration methodologies, and exploitation paths from various capture-the-flag challenges and practice boxes.
