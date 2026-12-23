@@ -1,39 +1,477 @@
 @use "./base.scss";
 
-body[theme="dark"] {
-  background-image: radial-gradient(#1f242c 1px, transparent 0);
-  background-size: 24px 24px;
-  background-position: -19px -19px;
+/* ---------------------------------------------------------
+   Digital Notes — graphite / emerald visual theme
+   Keeps Quartz's existing layout and components, but gives
+   the site more depth, clearer hierarchy, and softer panels.
+   --------------------------------------------------------- */
+
+/* Palette overrides: Quartz uses saved-theme on <html>, not <body>. */
+html:root[saved-theme="dark"] {
+  --light: #0a1118;
+  --lightgray: #1d2a35;
+  --gray: #607382;
+  --darkgray: #c3d0d8;
+  --dark: #edf4f5;
+  --secondary: #70d6bd;
+  --tertiary: #b7e88b;
+  --highlight: rgba(112, 214, 189, 0.11);
+  --textHighlight: rgba(183, 232, 139, 0.22);
+  --surface: rgba(17, 29, 39, 0.88);
+  --surface-strong: #111e29;
+  --surface-border: rgba(157, 190, 199, 0.15);
+  --surface-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
 }
 
-.callout {
-  border-left: 4px solid var(--secondary) !important;
-  background-color: var(--highlight) !important;
-  box-shadow: none;
+html:root[saved-theme="light"] {
+  --light: #f3f7f5;
+  --lightgray: #dce7e2;
+  --gray: #81928c;
+  --darkgray: #354940;
+  --dark: #14251e;
+  --secondary: #087c68;
+  --tertiary: #145c4d;
+  --highlight: rgba(8, 124, 104, 0.09);
+  --textHighlight: rgba(8, 124, 104, 0.17);
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: #ffffff;
+  --surface-border: rgba(37, 75, 62, 0.13);
+  --surface-shadow: 0 18px 48px rgba(30, 55, 45, 0.08);
+}
+
+/* Background: quiet depth instead of a flat canvas. */
+html[saved-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(37, 126, 111, 0.17), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgba(104, 151, 92, 0.09), transparent 30rem),
+    linear-gradient(rgba(144, 177, 174, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(144, 177, 174, 0.025) 1px, transparent 1px),
+    var(--light);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  background-attachment: fixed;
+}
+
+html[saved-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(8, 124, 104, 0.08), transparent 36rem),
+    linear-gradient(rgba(25, 82, 65, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 82, 65, 0.025) 1px, transparent 1px),
+    var(--light);
+  background-size: auto, 34px 34px, 34px 34px, auto;
+  background-attachment: fixed;
+}
+
+/* Overall page proportions and breathing room. */
+.page {
+  max-width: 1720px;
+}
+
+.page > #quartz-body {
+  column-gap: 1.35rem;
+  row-gap: 1.1rem;
+}
+
+.page > #quartz-body .page-header {
+  margin-top: 1.5rem;
+}
+
+/* Sidebars become quiet floating panels. */
+.page > #quartz-body .sidebar {
+  box-sizing: border-box;
+  height: calc(100vh - 2.5rem);
+  top: 1.25rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem !important;
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--surface-shadow);
+}
+
+.page > #quartz-body .sidebar h2,
+.page > #quartz-body .sidebar h3 {
+  color: var(--dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+/* The reading area is the visual focus. */
+.page > #quartz-body .center > article {
+  box-sizing: border-box;
+  margin-top: 1.25rem;
+  padding: clamp(1.35rem, 3.2vw, 3rem);
+  border: 1px solid var(--surface-border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Typography: editorial headings, readable body, distinct code. */
+body {
+  font-family: var(--bodyFont);
+  letter-spacing: 0.005em;
+}
+
+article {
+  line-height: 1.75;
+}
+
+article > h1 {
+  margin-top: 0.25rem;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: var(--dark);
+}
+
+article > h2 {
+  margin-top: 2.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.025em;
+}
+
+article > h3 {
+  margin-top: 2rem;
+  color: var(--tertiary);
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+
+article > h4 {
+  margin-top: 1.6rem;
+  color: var(--dark);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+article p,
+article li {
+  line-height: 1.78;
+}
+
+article p {
+  margin-block: 0.9rem;
+}
+
+article strong {
+  color: var(--dark);
+}
+
+/* Links are clean by default and gain an accent on hover. */
+article a.internal {
+  padding: 0;
+  background: transparent;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+article a.internal:hover {
+  color: var(--tertiary);
+  text-decoration-color: currentColor;
+}
+
+article a.external {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 30%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+/* Breadcrumbs, metadata, and tags. */
+.breadcrumb-container {
+  margin-bottom: 0.7rem;
+  color: var(--gray);
+  font-size: 0.82rem;
+}
+
+.content-meta {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+}
+
+a.internal.tag-link {
+  display: inline-block;
+  margin: 0.18rem 0.22rem 0.18rem 0;
+  padding: 0.2rem 0.58rem !important;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--highlight) !important;
+  color: var(--secondary);
+  font-family: var(--codeFont);
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+/* Explorer: clearer folder hierarchy and a visible active page. */
+.explorer-content ul li > a {
+  display: block;
+  margin: 0.1rem 0;
+  padding: 0.34rem 0.55rem;
   border-radius: 8px;
+  color: var(--darkgray);
+  font-size: 0.9rem;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
-// Style the code container to look like a terminal window
+.explorer-content ul li > a:hover {
+  background: var(--highlight);
+  color: var(--dark);
+  transform: translateX(2px);
+}
+
+.explorer-content ul li > a.active {
+  border-left: 2px solid var(--secondary);
+  background: var(--highlight);
+  color: var(--tertiary);
+  opacity: 1;
+}
+
+/* Search control. */
+.search > .search-button {
+  min-height: 2.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.search > .search-button:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px var(--highlight);
+}
+
+/* Table of contents and graph panel. */
+.toc {
+  padding: 0.8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 13px;
+  background: rgba(127, 160, 155, 0.035);
+}
+
+ul.toc-content.overflow > li > a {
+  display: block;
+  padding: 0.18rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+ul.toc-content.overflow > li > a.in-view {
+  background: var(--highlight);
+  color: var(--tertiary);
+  opacity: 1;
+}
+
+.graph > .graph-outer {
+  border: 1px solid var(--surface-border);
+  border-radius: 13px;
+  background: rgba(127, 160, 155, 0.035);
+}
+
+/* Callouts: consistent colour, softer corners, more breathing room. */
+.callout {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--surface-border) !important;
+  border-left: 3px solid var(--secondary) !important;
+  border-radius: 13px !important;
+  background: var(--highlight) !important;
+  box-shadow: none !important;
+}
+
+blockquote {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--tertiary);
+  border-radius: 0 12px 12px 0;
+  background: var(--highlight);
+}
+
+/* Code: proper code panels, without a fake Bash title on every language. */
 div.highlight {
   position: relative;
-  padding-top: 32px !important; // Make room for the window bar
-  border-radius: 8px;
-  border: 1px solid #21262d;
-  background-color: #0d1117 !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  margin: 1.2rem 0;
+  padding-top: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: #0c151d !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
 
-  // Inject the window title or a generic prompt indicators
-  &::before {
-    content: "● ● ●  bash";
-    position: absolute;
-    top: 8px;
-    left: 14px;
-    font-family: var(--codeFont);
-    font-size: 11px;
-    font-weight: bold;
-    color: #ff5f56; // First dot color
-    letter-spacing: 2px;
-    // Use text-shadow to draw the amber and green dots without extra HTML nodes
-    text-shadow: 16px 0 0 #ffbd2e, 32px 0 0 #27c93f, 52px 0 0 rgba(139, 148, 158, 0.6); 
+div.highlight::before {
+  display: none !important;
+  content: none !important;
+}
+
+pre {
+  margin: 1rem 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: #0c151d;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+pre > code {
+  background: transparent;
+}
+
+code {
+  border-radius: 5px;
+}
+
+/* Figures, diagrams, and screenshots. */
+article img {
+  display: block;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--surface-border);
+  border-radius: 13px;
+  background: var(--surface-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  margin-top: 0.55rem;
+  color: var(--gray);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* Tables: subtle headers and row hover. */
+.table-container {
+  margin: 1.3rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: 13px;
+  background: var(--surface-strong);
+}
+
+.table-container > table {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--highlight);
+  color: var(--dark);
+  font-size: 0.82rem;
+}
+
+td,
+th {
+  padding: 0.7rem 0.85rem;
+}
+
+tr:hover td {
+  background: var(--highlight);
+}
+
+/* Footer: small, deliberate, and aligned with the rest of the site. */
+footer {
+  margin-top: 2.5rem;
+  padding: 1.2rem 0 2.5rem;
+  border-top: 1px solid var(--surface-border);
+  color: var(--gray);
+  opacity: 1;
+}
+
+footer ul {
+  flex-wrap: wrap;
+  gap: 0.55rem !important;
+  margin-top: 0.6rem !important;
+}
+
+footer a {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  color: var(--darkgray);
+  font-size: 0.8rem;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+footer a:hover {
+  border-color: var(--secondary);
+  background: var(--highlight);
+  color: var(--tertiary);
+}
+
+/* Mobile: keep the visual treatment without squeezing the reading area. */
+@media (max-width: 800px) {
+  .page > #quartz-body {
+    column-gap: 0;
+    row-gap: 0.7rem;
   }
+
+  .page > #quartz-body .sidebar {
+    height: auto;
+    min-height: 0;
+    margin-top: 0.5rem;
+    padding: 0.85rem !important;
+    border-radius: 14px;
+  }
+
+  .page > #quartz-body .center > article {
+    margin-top: 0.75rem;
+    padding: 1.1rem;
+    border-radius: 16px;
+  }
+
+  article > h1 {
+    font-size: 2rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Utility controls in the left sidebar. */
+.darkmode,
+.readermode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  min-width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-strong);
+  color: var(--darkgray);
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.darkmode:hover,
+.readermode:hover {
+  border-color: var(--secondary);
+  background: var(--highlight);
+  color: var(--tertiary);
 }
